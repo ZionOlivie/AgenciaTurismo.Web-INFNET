@@ -1,0 +1,42 @@
+﻿@page
+@model AgenciaTurismo.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Página inicial";
+}
+
+<div class="text-center mb-5 mt-4">
+    <h1 class="display-4">Agência de turismo</h1>
+    <p>Gerenciamento de pacotes e reservas.</p>
+</div>
+
+<div class="row">
+    @if (Model.Pacotes.Any())
+    {
+        @foreach (var pacote in Model.Pacotes)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center mt-3">
+                        <h5 class="card-title text-primary fw-bold">@pacote.Titulo</h5>
+                        <p class="card-text text-muted mb-1">
+                            A partir de <strong>@pacote.DataInicio.ToShortDateString()</strong>
+                        </p>
+                        <h4 class="text-success mb-4">R$ @pacote.Preco.ToString("N2")</h4>
+
+                        <a asp-page="/PacoteDetails" asp-route-id="@pacote.Id" class="btn btn-outline-primary w-100 rounded-pill">
+                            Ver detalhes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12 text-center">
+            <div class="alert alert-info">
+                Nenhum pacote turístico cadastrado. Clique em "Novo pacote" no menu para criar um.
+            </div>
+        </div>
+    }
+</div>

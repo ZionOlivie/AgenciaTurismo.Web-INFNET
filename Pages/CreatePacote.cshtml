@@ -1,0 +1,53 @@
+﻿@page
+@model AgenciaTurismo.Web.Pages.CreatePacoteModel
+@{
+    ViewData["Title"] = "Novo pacote turistico";
+}
+
+<div class="container mt-4">
+    <h2>Cadastrar Novo Pacote</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Pacote.Titulo" class="control-label">Título do Pacote</label>
+                    <input asp-for="Pacote.Titulo" class="form-control" placeholder="Ex: Férias em Cancún" />
+                    <span asp-validation-for="Pacote.Titulo" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Pacote.DataInicio" class="control-label">Data de Início</label>
+                    <input asp-for="Pacote.DataInicio" type="date" class="form-control" />
+                    <span asp-validation-for="Pacote.DataInicio" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="Pacote.CapacidadeMaxima" class="control-label">Vagas Totais</label>
+                        <input asp-for="Pacote.CapacidadeMaxima" type="number" class="form-control" />
+                        <span asp-validation-for="Pacote.CapacidadeMaxima" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 form-group mb-4">
+                        <label asp-for="Pacote.Preco" class="control-label">Preço (R$)</label>
+                        <input asp-for="Pacote.Preco" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="Pacote.Preco" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">Salvar Pacote</button>
+                <a asp-page="/Index" class="btn btn-secondary ms-2">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,75 @@
+﻿@page
+@model AgenciaTurismo.Web.Pages.ViewNotesModel
+@{
+    ViewData["Title"] = "Sistema de notas";
+}
+
+<div class="container mt-4">
+    <h2>Sistema de anotações</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Criar nova nota</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="form-group mb-3">
+                            <label class="control-label fw-bold">Nome do arquivo</label>
+                            <input asp-for="NomeArquivo" class="form-control" placeholder="Ex: reuniao_diretoria" />
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="control-label fw-bold">Conteúdo da nota</label>
+                            <textarea asp-for="ConteudoNota" class="form-control" rows="5" placeholder="Digite o texto aqui..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Salvar arquivo .txt</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Arquivos Salvos</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.ArquivosDisponiveis.Any())
+                    {
+                        <div class="list-group">
+                            @foreach (var arquivo in Model.ArquivosDisponiveis)
+                            {
+                                <a asp-page="/ViewNotes" asp-route-fileName="@arquivo" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                    @arquivo
+                                    <span class="badge bg-primary rounded-pill">Ler</span>
+                                </a>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Nenhum arquivo encontrado na pasta wwwroot/files.</p>
+                    }
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.NotaSelecionada))
+            {
+                <div class="card border-info shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Lendo: @Model.NotaSelecionada</h5>
+                    </div>
+                    <div class="card-body bg-light">
+                        <pre class="mb-0" style="white-space: pre-wrap; font-family: inherit;">@Model.ConteudoSelecionado</pre>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

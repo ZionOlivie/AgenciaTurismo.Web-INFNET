@@ -1,0 +1,36 @@
+﻿@page "{id:int}"
+@model AgenciaTurismo.Web.Pages.PacoteDetailsModel
+@{
+    ViewData["Title"] = "Detalhes do pacote";
+}
+
+<div class="container mt-4">
+    <h2>Detalhes do Pacote Turístico</h2>
+    <hr />
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">@Model.Pacote.Titulo</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <strong>Data de Início:</strong> <br />
+                    @Model.Pacote.DataInicio.ToShortDateString()
+                </div>
+                <div class="col-md-4">
+                    <strong>Preço:</strong> <br />
+                    R$ @Model.Pacote.Preco.ToString("N2")
+                </div>
+                <div class="col-md-4">
+                    <strong>Vagas Totais:</strong> <br />
+                    @Model.Pacote.CapacidadeMaxima participantes
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-page="/Index" class="btn btn-outline-secondary">Voltar</a>
+    </div>
+</div>

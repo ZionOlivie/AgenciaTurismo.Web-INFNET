@@ -1,0 +1,37 @@
+﻿@page
+@model AgenciaTurismo.Web.Pages.Clientes.IndexModel
+@{
+    ViewData["Title"] = "Gerenciar clientes";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Lista de clientes</h2>
+        <a asp-page="Create" class="btn btn-success">Cadastrar novo cliente</a>
+    </div>
+    <hr />
+
+    <table class="table table-striped table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Nome Ccmpleto</th>
+                <th>Email</th>
+                <th class="text-center">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Cliente)
+            {
+                <tr>
+                    <td class="align-middle">@Html.DisplayFor(modelItem => item.Nome)</td>
+                    <td class="align-middle">@Html.DisplayFor(modelItem => item.Email)</td>
+                    <td class="text-center">
+                        <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Editar</a> |
+                        <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Detalhes</a> |
+                        <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
